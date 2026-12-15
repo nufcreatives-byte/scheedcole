@@ -4,8 +4,8 @@ const contact = 'scheedcole@gmail.com';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const { RESEND_API_KEY, PORTRAIT_GUIDE_FROM, PORTRAIT_GUIDE_PDF_URL } = process.env;
-  const available = Boolean(RESEND_API_KEY && PORTRAIT_GUIDE_FROM && URL.canParse(PORTRAIT_GUIDE_PDF_URL ?? '') && PORTRAIT_GUIDE_PDF_URL.startsWith('https://'));
+  const { RESEND_API_KEY, PORTRAIT_GUIDE_FROM, PORTRAIT_GUIDE_PDF_BASE64 } = process.env;
+  const available = Boolean(RESEND_API_KEY && PORTRAIT_GUIDE_FROM && PORTRAIT_GUIDE_PDF_BASE64?.startsWith('JVBER'));
 
   if (req.method === 'GET') return res.json({ available });
   if (req.method !== 'POST') {
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       reply_to: contact,
       subject: 'Your portrait bust pricing guide',
       text: 'Thank you for your interest in a life-size portrait bust by Scheed Cole. Your pricing guide is attached. For a personalised quote, reply to this email or visit https://www.scheedcole.com/start-a-project.html.',
-      attachments: [{ path: PORTRAIT_GUIDE_PDF_URL, filename: 'Portrait-Bust-Pricing-Guide.pdf' }]
+      attachments: [{ content: PORTRAIT_GUIDE_PDF_BASE64, filename: 'Portrait-Bust-Pricing-Guide.pdf' }]
     });
     if (!guide.ok) throw new Error('Guide: ' + guide.status);
 
